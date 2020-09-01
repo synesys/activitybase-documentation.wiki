@@ -42,8 +42,8 @@ Voici une ébauche de l'interface à implémenter (OOP):
 
 * class Module
   * Interface : interface  // maybe a helper class for i2c, spi, etc. interface setup
-  * set(state)  // state object structure depends on the type of module
-  * get()
+  * State : state  // state object structure depends on the type of module
+  * set(state)
 * class Sensor : Module
 * class Actor : Module
 * class Actor_Relayboard8 : Actor
