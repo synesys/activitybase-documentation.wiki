@@ -34,7 +34,7 @@ Voici les contraintes et requis pour la solution:
 Implémentation matérielle
 -
 Selon les proposition du diplômant. Voici une idée de base:
-(todo: image)
+![device-controller - brainstorm v0](https://user-images.githubusercontent.com/115681/91841670-0cd5cb80-ec53-11ea-90f1-4d37dedad0bd.png)
 
 Implémentation logicielle
 -
