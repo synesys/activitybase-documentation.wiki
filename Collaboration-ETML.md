@@ -41,7 +41,7 @@ Implémentation logicielle
 Voici une ébauche de l'interface à implémenter (OOP):
 
 * class Module
-  * Wiring : wiring
+  * Interface : interface  // maybe a helper class for i2c, spi, etc. interface setup
   * set(state)  // state object structure depends on the type of module
   * get()
 * class Sensor : Module
