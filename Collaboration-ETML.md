@@ -23,6 +23,12 @@ Créer une solution pour connecter différents modules d'actuateurs/senseurs à 
     * le pinout du module (pins du microcontroller à utiliser)
     * les paramètres spécifiques au modules (p.ex. le seuil pour un capteur de lumière)
 
+Priorité à:
+* Choix et validation de la conception (PCB, connectique, modularité, aisance d'utilisation)
+* Choix et validation des composants (fiabilité, coût, réactivité)
+* Production des PCB: adapteurs PIC32 et ESP32, et modules acteurs/senseurs
+* Prototype de code pour valider l'interaction avec chaque module
+
 Modules
 -
 * Relayboard 8 canaux (solid state)
