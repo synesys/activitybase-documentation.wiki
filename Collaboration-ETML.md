@@ -36,10 +36,10 @@ Voici les contraintes et requis pour la solution:
 * L'alimentation doit pouvoir être centrale: un port USB sur le `microcontroller-adapter` fournit le courant pour tous les modules
 
 Voici le livrable souhaité:
-* Choix et validation de la conception (PCB, connectique, modularité, aisance d'utilisation)
+* Conception et validation de la solution matérielle: PCB, connectique (modularité, fiabilité, aisance d'utilisation)
 * Choix et validation des composants (fiabilité, coût, réactivité)
-* Production des PCB: adapteurs PIC32 et ESP32, et modules acteurs/senseurs
-* Prototype de code pour valider l'interaction avec chaque module
+* Production des PCB et schéma: adapteurs PIC32 et ESP32, et modules acteurs/senseurs
+* Prototypage de code pour valider l'interaction avec chaque module
 
 Implémentation matérielle
 -
