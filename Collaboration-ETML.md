@@ -9,7 +9,7 @@ Créer une solution pour connecter différents modules d'actuateurs/senseurs à 
   * Présenter les interfaces (IO, UART, I2C, SPI, etc) sous forme de jumpers
   * Connectique pour l'alimentation (USB)
 
-* 1 PCB par module d'actuateurs/senseurs
+* 1 PCB par module d'actuateurs/senseurs (relayboard, photosenseurs, etc.)
   * Présenter l'interface sous forme de jumpers
   * Connectique pour le chaînage (pour les bus série et parallèle)
   * Connectique pour l'alimentation (quand nécessaire)
@@ -22,6 +22,11 @@ Créer une solution pour connecter différents modules d'actuateurs/senseurs à 
   * le constructeur accepte en arguments:
     * le pinout du module (pins du microcontroller à utiliser)
     * les paramètres spécifiques au modules (p.ex. le seuil pour un capteur de lumière)
+
+Modules
+-
+* Relayboard 8 canaux (solid state)
+* 8 photosenseurs (à définir)
 
 Requis
 -
