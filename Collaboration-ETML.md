@@ -14,7 +14,7 @@ Créer une solution pour connecter différents modules d'actuateurs/senseurs à 
   * Connectique pour le chaînage (pour les bus série et parallèle)
   * Connectique pour l'alimentation (quand nécessaire)
 
-* Un ensemble de librairies pour l'interaction logicielle avec les modules d'actuateurs/senseurs,
+* Un ensemble de librairies (prototypes) pour l'interaction logicielle avec les modules d'actuateurs/senseurs,
   sous forme de 1 classe C++ par module
   * implémente la logique de
     * commande des modules d'actuateurs (p.ex. allumer ou éteindre un relais, ou alimenter un dimmer avec un PWM donné)
@@ -23,24 +23,23 @@ Créer une solution pour connecter différents modules d'actuateurs/senseurs à 
     * le pinout du module (pins du microcontroller à utiliser)
     * les paramètres spécifiques au modules (p.ex. le seuil pour un capteur de lumière)
 
-Priorité à:
-* Choix et validation de la conception (PCB, connectique, modularité, aisance d'utilisation)
-* Choix et validation des composants (fiabilité, coût, réactivité)
-* Production des PCB: adapteurs PIC32 et ESP32, et modules acteurs/senseurs
-* Prototype de code pour valider l'interaction avec chaque module
-
 Modules
 -
 * Relayboard 8 canaux (solid state)
 * 8 photosenseurs (à définir)
 
-Requis
+Requis et livrables
 -
 Voici les contraintes et requis pour la solution:
 
 * Pouvoir connecter les différents modules (en chaînant les bus de données)
 * L'alimentation doit pouvoir être centrale: un port USB sur le `microcontroller-adapter` fournit le courant pour tous les modules
-* 
+
+Voici le livrable souhaité:
+* Choix et validation de la conception (PCB, connectique, modularité, aisance d'utilisation)
+* Choix et validation des composants (fiabilité, coût, réactivité)
+* Production des PCB: adapteurs PIC32 et ESP32, et modules acteurs/senseurs
+* Prototype de code pour valider l'interaction avec chaque module
 
 Implémentation matérielle
 -
