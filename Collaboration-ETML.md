@@ -15,16 +15,18 @@ Voici le découpage de la prise en charge du développement:
 
 Architecture générale
 -
-Ces diagrammes d'architecture sont pour but de poser les bases en terme de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire.
+Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire.
 
 Architecture générale du système (nous focalisons sur la partie *device-controller*): <br>
-[![Architecture - general](https://user-images.githubusercontent.com/115681/94992442-597e3080-058a-11eb-8656-b27e843965b0.png)](https://user-images.githubusercontent.com/115681/94992442-597e3080-058a-11eb-8656-b27e843965b0.png)
+<img src="https://user-images.githubusercontent.com/115681/94992442-597e3080-058a-11eb-8656-b27e843965b0.png" height="500" />
 ---
-Architecture logique pour le *device-controller*: <br>
-[![Architecture - device-controller - logical](https://user-images.githubusercontent.com/115681/94992456-70248780-058a-11eb-9ce6-29de581782ca.png)](https://user-images.githubusercontent.com/115681/94992456-70248780-058a-11eb-9ce6-29de581782ca.png)
 
 Architecture logique pour le *device-controller*: <br>
-[![Architecture - device-controller - physical](https://user-images.githubusercontent.com/115681/94992462-7b77b300-058a-11eb-88f9-0906d9832c15.png)](https://user-images.githubusercontent.com/115681/94992462-7b77b300-058a-11eb-88f9-0906d9832c15.png)
+<img src="https://user-images.githubusercontent.com/115681/94992456-70248780-058a-11eb-9ce6-29de581782ca.png" height="500" />
+---
+
+Architecture logique pour le *device-controller*: <br>
+<img src="https://user-images.githubusercontent.com/115681/94992462-7b77b300-058a-11eb-88f9-0906d9832c15.png" height="500" />
 
 
 Roadmap
