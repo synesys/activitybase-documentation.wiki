@@ -37,10 +37,10 @@ Le projet s'articule en 2 étapes:
 
 Architecture générale
 -
-Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire.
+Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire. **Note:** pour agrandir un diagramme: click de droite et "ouvrir dans un nouvel onglet".
 
 Architecture générale du système (nous focalisons sur la partie *device-controller*): <br>
-<img src="https://user-images.githubusercontent.com/115681/94992442-597e3080-058a-11eb-8656-b27e843965b0.png" height="500" />
+<img src="https://user-images.githubusercontent.com/115681/94994689-8dad1d80-0599-11eb-9773-a0a83dc590b6.png" height="500" />
 
 ---
 
