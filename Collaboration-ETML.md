@@ -89,7 +89,7 @@ Composant device-actor-*
 Se compose de:
 * PCB de design électotechnique avec header pour connection au *device-pcb-bed*
 * composant actuateur spécifique et électonique associée
-* Protocole de communication UART avec ESP32 et l'actuateur spécifique (capabilities, configuration, commande et interrogation)
+* Sous-protocole de communication UART spécifique entre ESP32 et l'actuateur spécifique (`state` et `configuration`)
 
 Exemples de modules actuateurs:
 * actor.switch
@@ -100,7 +100,7 @@ Composant device-sensor-*
 Se compose de:
 * PCB de design electotechnique avec header pour connection au *device-pcb-bed*
 * composant senseur spécifique et électonique associée
-* Protocole de communication UART avec ESP32 le senseur spécifique (capabilities, configuration, commande et interrogation)
+* Sous-protocole de communication UART spécifique entre ESP32 et le senseur spécifique (`state` et `configuration`)
 
 Exemples de modules senseurs:
 * sensor.switch
@@ -252,7 +252,7 @@ Par exemple:
 }
 ```
 
-### Protocole spécifique aux modules modules
+### Sous-protocole spécifique aux modules actuateurs/senseurs
 
 #### sensor.switch
 ##### Etat
@@ -274,3 +274,15 @@ Exemple:
     "debounce_time": 100
 }
 ```
+
+#### sensor.switch
+todo
+
+#### sensor.brightness
+todo
+
+#### actor.switch
+todo
+
+#### actor.dimmer
+todo
