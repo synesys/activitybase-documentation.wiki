@@ -82,82 +82,6 @@ Composant device-pcb-pic32
 -
 todo
 
-Composant device-pic32
--
-### Protocole UART
-TODO: error replies
-
-Command
-```
-{
-    "message": "command",
-    "module": "actor.switch",
-    "id": 0,
-    "state": True
-
-}
-{
-    "message": "state",
-    "module": "actor.switch",
-    "id": 0,
-    "state": True
-
-}
-```
-
-Event
-```
-{
-    "message": "event",
-    "module": "sensor.switch",
-    "id": 0,
-    "state": True
-}
-```
-
-Query
-```
-{
-    "message": "query",
-    "module": "sensor.switch",
-    "id": 0
-}
-{
-    "message": "state",
-    "module": "sensor.switch",
-    "id": 0,
-    "state": True
-}
-```
-
-Configure
-```
-{
-    "message": "configure",
-    "module": "sensor.brightness",
-    "config": {
-        "threshold": 1000
-    }
-}
-{
-    todo: reply
-}
-```
-
-Capabilities
-```
-{
-    "message": "capabilities"
-}
-{
-    "message": "capabilities",
-    "
-}
-```
-
-### Protocoles modules
-
-
 Composant device-actor-*
 -
 Se compose de:
@@ -165,10 +89,156 @@ Se compose de:
 * composant actuateur spécifique et électonique associée
 * Protocole de communication UART avec ESP32 et l'actuateur spécifique (capabilities, configuration, commande et interrogation)
 
-
 Composant device-sensor-*
 -
 Se compose de:
 * PCB de design electotechnique avec header pour connection au *device-pcb-bed*
 * composant senseur spécifique et électonique associée
 * Protocole de communication UART avec ESP32 le senseur spécifique (capabilities, configuration, commande et interrogation)
+
+Composant device-pic32
+-
+### Protocole UART
+Le protocole UART contient les messages encodés en JSON (?). Les messages sont de 4 types: command, event, configure, query et capabilities.
+
+#### Command
+Message reçu:
+```
+{
+    "message": "command",
+    "module": "actor.switch",
+    "mid": 0,
+    "id": 0,
+    "state": true
+
+}
+```
+Réponse:
+```
+{
+    "message": "state",
+    "module": "actor.switch",
+    "mid": 0,
+    "id": 0,
+    "state": true
+
+}
+```
+
+#### Event
+Message reçu:
+```
+{
+    "message": "event",
+    "module": "sensor.switch",
+    "mid": 0,
+    "id": 0,
+    "state": true
+}
+```
+
+#### Query
+Message reçu:
+```
+{
+    "message": "query",
+    "module": "sensor.switch",
+    "mid": 0,
+    "id": 0
+}
+```
+Réponse:
+```
+{
+    "message": "state",
+    "module": "sensor.switch",
+    "mid": 0,
+    "id": 0,
+    "state": true
+}
+```
+
+#### Configure (draft)
+Message reçu:
+```
+{
+    "message": "configure",
+    "config": {
+        "sensor.brightness": {
+            "threshold": 1000
+        }
+    }
+}
+```
+Réponse:
+```
+{
+    todo: reply
+}
+```
+
+#### Capabilities
+Message reçu:
+```
+{
+    "message": "capabilities"
+}
+```
+Réponse:
+```
+{
+    "message": "capabilities",
+    "config": {
+        "sensor.brightness": {
+            0: {
+                0: {
+                    "threshold": 1000
+                },
+                1: {
+                    "threshold": 1000
+                }
+            }
+        },
+        "sensor.switch": {
+            0: {
+                "debounce_time": 100
+            },
+            1: {
+                "debounce_time": 100
+            }
+        },
+        "actor.switch": {
+            0: {
+                0: {
+                    "close_timeout": 60,
+                    "open_timeout": 0
+                },
+                1: {
+                    "close_timeout": 60,
+                    "open_timeout": 0
+                }
+            }
+        }
+    }
+}
+```
+
+### Protocole spécifique aux modules modules
+
+#### sensor.switch
+##### Etat
+Les valeurs peuvent être
+* `true`: circuit fermé
+* `false`: circuit ouvert
+Exemple:
+```
+true
+```
+
+##### Configuration
+Exemple:
+```
+{
+todo
+}
+```
