@@ -3,16 +3,18 @@ Description de projet
 
 But
 -
-Création d'une solution permettant d'interagir avec un ensemble de modules actuateurs et senseurs via l'interface UART d'un PIC32. La solution se compose des éléments suivants:
-* PCBs génériques pour la connectique entre les composants: alimentation, connectique USB, ESP32, PIC32 et modules actuateurs/senseurs
-* PCB spécifique pour chaque module actuateur/senseur
-* Implémentation de la logique sur PIC32: de communication UART et I2C pour la communication avec les modules actuateurs/senseurs
-* Documentation technique de la solution: implémentation, interfaces de communication, etc.
+Création d'une solution permettant d'interagir avec un ensemble de modules actuateurs et senseurs via l'interface UART d'un PIC32.
+
+La solution se compose des éléments suivants:
+* **PCBs génériques pour la connectique entre les composants**: alimentation, connectique USB, ESP32, PIC32 et modules actuateurs/senseurs
+* **PCB spécifique pour chaque module actuateur/senseur**
+* **Implémentation de la logique sur PIC32**: de communication UART et I2C pour la communication avec les modules actuateurs/senseurs
+* **Documentation technique de la solution**: implémentation, interfaces de communication, etc.
 
 La partie de l'étudiant se limite à la partie PIC32 et modules.
 Voici le découpage de la prise en charge du développement:
-* Le mandataire prend en charge l'ESP32 et fournit un ESP32 programmé permettant de valider la communication UART depuis le PIC32
-* L'étudiant prend en charge le device-controller et ses sous-composants
+* **Le mandataire prend en charge l'ESP32** et fournit un ESP32 programmé permettant de valider la communication UART depuis le PIC32
+* **L'étudiant prend en charge le device-controller et ses sous-composants**: PIC32 et modules actuateurs/senseurs
 
 Roadmap
 -
@@ -20,19 +22,19 @@ Le projet s'articule en 2 étapes:
 
 * **Pré-projet** (mi-novembre à mi-décembre 2019) <br>
   L'étudiant joue le rôle de conseiller pour la définition des points en suspens (connectique, dimensionnement, protocoles, configuration, etc.) pour la phase de pré-projet qui se déroule ainsi:
-  * Revue des spécifications avec le mandataire
-  * Discussion et élaboration de solution sur les points en suspens
-  * Mise à jour des spécification selon les solutions choisies
+  * **Revue des spécifications** avec le mandataire
+  * **Discussion et élaboration** de solution sur les points en suspens
+  * **Mise à jour des spécification** selon les solutions choisies
 
 * **Développement itératif** (janvier à juin 2021) <br>
   L'étudiant développe le produit à la manière MVP (Minimal Viable Product) où chaque itération donne lieu à un produit minimal testable.
   L'objectif des itérations est défini chemin faisant et en commun, d'une manière régulière (par exemple toutes les 2 semaines).
   Voici une proposition pour les premières itérations:
 
-  1. Production de *device-pcb-bed* et *device-pcb-pic32* pour proof-of-concept de la connectique, alimentation et USB
-  1. Communication UART test entre PIC32 et ESP32 selon le protocole spécifié (ESP32 programmé fourni par le mandataire)
-  1. Production de *device-pcb-module* et *device-actor-switch* pour proof-of-concept de la connectique et interaction de base (avec PIC32)
-  1. Communication bout-en-bout entre UART de ESP32 et *device-actor-switch* selon les specifications (ESP32 programmé fourni par le mandataire)
+  1. **Production de *device-pcb-bed* et *device-pcb-pic32*** pour proof-of-concept de la connectique, alimentation et USB
+  1. **Communication UART test entre PIC32 et ESP32** selon le protocole spécifié (ESP32 programmé fourni par le mandataire)
+  1. **Production de *device-pcb-module* et *device-actor-switch*** pour proof-of-concept de la connectique et interaction de base (avec PIC32)
+  1. **Communication bout-en-bout entre UART de ESP32 et *device-actor-switch*** selon les specifications (ESP32 programmé fourni par le mandataire)
 
 
 Principes d'architecture
@@ -41,17 +43,17 @@ Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus d
 
 **Note:** pour agrandir un diagramme: click de droite et "ouvrir dans un nouvel onglet".
 
-Principe d'architecture générale du système: <br>
+**Principe d'architecture générale du système**: <br>
 <img src="https://user-images.githubusercontent.com/115681/94994689-8dad1d80-0599-11eb-9773-a0a83dc590b6.png" height="500" />
 
 ---
 
-Principe d'architecture logique pour le *device-controller*: <br>
+**Principe d'architecture logique pour le *device-controller***: <br>
 <img src="https://user-images.githubusercontent.com/115681/94992456-70248780-058a-11eb-9ce6-29de581782ca.png" height="500" />
 
 ---
 
-Principe d'architecture physique pour le *device-controller*: <br>
+**Principe d'architecture physique pour le *device-controller***: <br>
 <img src="https://user-images.githubusercontent.com/115681/94992462-7b77b300-058a-11eb-88f9-0906d9832c15.png" height="500" />
 
 
