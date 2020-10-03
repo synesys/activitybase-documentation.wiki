@@ -275,9 +275,6 @@ Exemple:
 }
 ```
 
-#### sensor.switch
-todo
-
 #### sensor.brightness
 todo
 
