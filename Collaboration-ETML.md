@@ -35,21 +35,23 @@ Le projet s'articule en 2 étapes:
   1. Communication bout-en-bout entre UART de ESP32 et *device-actor-switch* selon les specifications (ESP32 programmé fourni par le mandataire)
 
 
-Architecture générale
+Principes d'architecture
 -
-Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire. **Note:** pour agrandir un diagramme: click de droite et "ouvrir dans un nouvel onglet".
+Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire. Nous focalisons sur la partie *device-controller*.
 
-Architecture générale du système (nous focalisons sur la partie *device-controller*): <br>
+**Note:** pour agrandir un diagramme: click de droite et "ouvrir dans un nouvel onglet".
+
+Principe d'architecture générale du système: <br>
 <img src="https://user-images.githubusercontent.com/115681/94994689-8dad1d80-0599-11eb-9773-a0a83dc590b6.png" height="500" />
 
 ---
 
-Architecture logique pour le *device-controller*: <br>
+Principe d'architecture logique pour le *device-controller*: <br>
 <img src="https://user-images.githubusercontent.com/115681/94992456-70248780-058a-11eb-9ce6-29de581782ca.png" height="500" />
 
 ---
 
-Architecture logique pour le *device-controller*: <br>
+Principe d'architecture logique pour le *device-controller*: <br>
 <img src="https://user-images.githubusercontent.com/115681/94992462-7b77b300-058a-11eb-88f9-0906d9832c15.png" height="500" />
 
 
