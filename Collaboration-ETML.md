@@ -43,7 +43,7 @@ Le projet s'articule en 2 étapes:
 
 Principes d'architecture
 -
-Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire. **Nous focalisons sur la partie PIC32, ses modules et la communication UART**.
+Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire. **Nous focalisons sur la partie PIC32, ses modules actuateurs/senseurs et la communication UART** avec ESP32.
 
 **Note:** pour agrandir un diagramme: click de droite et "ouvrir dans un nouvel onglet".
 
