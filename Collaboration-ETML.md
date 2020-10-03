@@ -1,6 +1,10 @@
 Description de projet
 =
 
+Contexte
+-
+L'établissement [Crazy School](http://www.crazyschool.fr) en partenariat avec [Synesys](http://www.synesys.ch) souhaite modulariser la partie électionique de sa solution interactive IoT, utilisée dans ses multiples escape-rooms ludo-éducatifs.
+
 But
 -
 Création d'une solution permettant d'interagir avec un ensemble de modules actuateurs et senseurs via l'interface UART d'un PIC32.
