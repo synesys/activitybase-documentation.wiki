@@ -37,7 +37,7 @@ Le projet s'articule en 2 étapes:
 
 Principes d'architecture
 -
-Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire. Nous focalisons sur la partie *device-controller*.
+Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire. Nous focalisons sur la partie PIC32 et ses modules *device-controller*.
 
 **Note:** pour agrandir un diagramme: click de droite et "ouvrir dans un nouvel onglet".
 
