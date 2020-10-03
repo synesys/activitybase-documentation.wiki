@@ -63,6 +63,7 @@ Composants du livrable:
 * **device-controller**: représente la solution dans son ensemble, interagit avec le monde extérieur via le protocole Web-sockets
 * **device-pcb-bed**: le PCB permettant de connecter le composants de la solution: ESP32, PIC32, alimentation et USB
 * **device-pcb-pic32**: le PCB breakout board permettant de monter le PIC32 sur un header male (facilite le débug et le remplacement)
+* **device-pic32**: le logiciel implémenté dans PIC32 permettant d'interagir avec l'UART et les modules
 * **device-actor-***: un ensemble de modules de type actuateurs (relais, dimmers, etc.) se connectant au *device-pcb-bed*
 * **device-sensor-***: un ensemble de modules de type senseurs (circuit ouvert/fermé, luminosité, etc.) se connectant au *device-pcb-bed*
 
@@ -80,6 +81,81 @@ todo
 Composant device-pcb-pic32
 -
 todo
+
+Composant device-pic32
+-
+### Protocole UART
+TODO: error replies
+
+Command
+```
+{
+    "message": "command",
+    "module": "actor.switch",
+    "id": 0,
+    "state": True
+
+}
+{
+    "message": "state",
+    "module": "actor.switch",
+    "id": 0,
+    "state": True
+
+}
+```
+
+Event
+```
+{
+    "message": "event",
+    "module": "sensor.switch",
+    "id": 0,
+    "state": True
+}
+```
+
+Query
+```
+{
+    "message": "query",
+    "module": "sensor.switch",
+    "id": 0
+}
+{
+    "message": "state",
+    "module": "sensor.switch",
+    "id": 0,
+    "state": True
+}
+```
+
+Configure
+```
+{
+    "message": "configure",
+    "module": "sensor.brightness",
+    "config": {
+        "threshold": 1000
+    }
+}
+{
+    todo: reply
+}
+```
+
+Capabilities
+```
+{
+    "message": "capabilities"
+}
+{
+    "message": "capabilities",
+    "
+}
+```
+
+### Protocoles modules
 
 
 Composant device-actor-*
