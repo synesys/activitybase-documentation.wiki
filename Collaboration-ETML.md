@@ -51,7 +51,7 @@ Principe d'architecture logique pour le *device-controller*: <br>
 
 ---
 
-Principe d'architecture logique pour le *device-controller*: <br>
+Principe d'architecture physique pour le *device-controller*: <br>
 <img src="https://user-images.githubusercontent.com/115681/94992462-7b77b300-058a-11eb-88f9-0906d9832c15.png" height="500" />
 
 
