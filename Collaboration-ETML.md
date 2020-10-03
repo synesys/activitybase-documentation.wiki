@@ -91,12 +91,20 @@ Se compose de:
 * composant actuateur spécifique et électonique associée
 * Protocole de communication UART avec ESP32 et l'actuateur spécifique (capabilities, configuration, commande et interrogation)
 
+Exemples de modules actuateurs:
+* actor.switch
+* actor.dimmer
+
 Composant device-sensor-*
 -
 Se compose de:
 * PCB de design electotechnique avec header pour connection au *device-pcb-bed*
 * composant senseur spécifique et électonique associée
 * Protocole de communication UART avec ESP32 le senseur spécifique (capabilities, configuration, commande et interrogation)
+
+Exemples de modules senseurs:
+* sensor.switch
+* sensor.brightness
 
 Composant device-pic32
 -
