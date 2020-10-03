@@ -112,7 +112,9 @@ Composant device-pic32
 Le protocole UART contient les messages encodés en JSON (?). Les messages sont de 4 types: command, event, configure, query et capabilities.
 
 #### Command
-Message reçu:
+Les message `command` permettent de modifier l'état des actuateurs.
+
+Exemple de message reçu:
 ```
 {
     "message": "command",
@@ -136,7 +138,8 @@ Réponse:
 ```
 
 #### Event
-Message reçu:
+Les messages `event` sont envoyés lorsqu'un changement d'état est détecté sur un senseur.
+Exemple de message reçu:
 ```
 {
     "message": "event",
@@ -148,7 +151,9 @@ Message reçu:
 ```
 
 #### Query
-Message reçu:
+Les messages `query` permettent d'interroger l'état d'un senseur.
+
+Exemple de message reçu:
 ```
 {
     "message": "query",
@@ -169,7 +174,9 @@ Réponse:
 ```
 
 #### Configure (draft)
-Message reçu:
+Les messages `configure` permettent de modifier la configuration d'un ou plusieurs actuateurs ou senseurs. Par exemple, modifier les seuils de détection des senseurs pour l'envoi des messages `event`.
+
+Exemple de message reçu:
 ```
 {
     "message": "configure",
@@ -188,7 +195,9 @@ Réponse:
 ```
 
 #### Capabilities
-Message reçu:
+Le message `capabilities` permet de renseigner sur les modules connectés (lorsque possible) et leur configuration.
+
+Exemple de message reçu:
 ```
 {
     "message": "capabilities"
@@ -234,7 +243,9 @@ Réponse:
 ```
 
 #### Réponses d'erreur
-En cas d'erreur lors du traitement d'un message, la réponse contient la clé `error` contenant un message d'erreur. Par exemple:
+En cas d'erreur lors du traitement d'un message, la réponse contient la clé `error` contenant un message d'erreur.
+
+Par exemple:
 ```
 {
     "error": "Module identifier mid=12345 is unknown"
