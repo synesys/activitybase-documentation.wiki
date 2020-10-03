@@ -13,22 +13,6 @@ Voici le découpage de la prise en charge du développement:
 * Le mandataire prend en charge l'ESP32 et fournit un ESP32 programmé permettant de valider la communication UART depuis le PIC32
 * L'étudiant prend en charge le device-controller et ses sous-composants
 
-Architecture générale
--
-Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire.
-
-Architecture générale du système (nous focalisons sur la partie *device-controller*): <br>
-<img src="https://user-images.githubusercontent.com/115681/94992442-597e3080-058a-11eb-8656-b27e843965b0.png" height="500" />
----
-
-Architecture logique pour le *device-controller*: <br>
-<img src="https://user-images.githubusercontent.com/115681/94992456-70248780-058a-11eb-9ce6-29de581782ca.png" height="500" />
----
-
-Architecture logique pour le *device-controller*: <br>
-<img src="https://user-images.githubusercontent.com/115681/94992462-7b77b300-058a-11eb-88f9-0906d9832c15.png" height="500" />
-
-
 Roadmap
 -
 Le projet s'articule en 2 étapes:
@@ -48,6 +32,25 @@ Le projet s'articule en 2 étapes:
   1. Communication UART test entre PIC32 et ESP32 selon le protocole spécifié (ESP32 programmé fourni par le mandataire)
   1. Production de *device-pcb-module* et *device-actor-switch* pour proof-of-concept de la connectique et interaction de base (avec PIC32)
   1. Communication bout-en-bout entre UART de ESP32 et *device-actor-switch* selon les specifications (ESP32 programmé fourni par le mandataire)
+
+
+Architecture générale
+-
+Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire.
+
+Architecture générale du système (nous focalisons sur la partie *device-controller*): <br>
+<img src="https://user-images.githubusercontent.com/115681/94992442-597e3080-058a-11eb-8656-b27e843965b0.png" height="500" />
+
+---
+
+Architecture logique pour le *device-controller*: <br>
+<img src="https://user-images.githubusercontent.com/115681/94992456-70248780-058a-11eb-9ce6-29de581782ca.png" height="500" />
+
+---
+
+Architecture logique pour le *device-controller*: <br>
+<img src="https://user-images.githubusercontent.com/115681/94992462-7b77b300-058a-11eb-88f9-0906d9832c15.png" height="500" />
+
 
 Specifications
 =
