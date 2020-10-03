@@ -3,74 +3,90 @@ Description de projet
 
 But
 -
-Créer une solution pour connecter différents modules d'actuateurs/senseurs à un microcontrolleur (PIC32 ou ESP32). A priori, les composants à développer sont:
+Création d'une solution permettant d'interagir avec un ensemble de modules actuateurs et senseurs via l'interface UART d'un PIC32. La solution se compose des éléments suivants:
+* Différents PCB pour la connection des composants: alimentation, connectique USB, ESP32, PIC32 et modules actuateurs/senseurs
+* Implémentation de la logique de communication: UART entre ESP32 et PIC32 et I2C principalement pour la communication avec les modules
+* Documentation technique de la solution: implémentation, interfaces de communication, etc.
 
-* 1 PCB pour adapter la connectique de microcontrolleur (PIC32 et ESP32)
-  * Présenter les interfaces (IO, UART, I2C, SPI, etc) sous forme de jumpers
-  * Connectique pour l'alimentation (USB)
+La partie de l'étudiant se limite à la partie PIC32 et modules.
+Voici le découpage de la prise en charge du développement:
+* Le mandataire prend en charge l'ESP32 et fournit un ESP32 programmé permettant de valider la communication UART depuis le PIC32
+* L'étudiant prend en charge le device-controller et ses sous-composants
 
-* 1 PCB par module d'actuateurs/senseurs (relayboard, photosenseurs, etc.)
-  * Présenter l'interface sous forme de jumpers
-  * Connectique pour le chaînage (pour les bus série et parallèle)
-  * Connectique pour l'alimentation (quand nécessaire)
-
-* Un ensemble de librairies (prototypes) pour l'interaction logicielle avec les modules d'actuateurs/senseurs,
-  sous forme de 1 classe C++ par module
-  * implémente la logique de
-    * commande des modules d'actuateurs (p.ex. allumer ou éteindre un relais, ou alimenter un dimmer avec un PWM donné)
-    * détection d'événements pour les modules de senseurs
-  * le constructeur accepte en arguments:
-    * le pinout du module (pins du microcontroller à utiliser)
-    * les paramètres spécifiques au modules (p.ex. le seuil pour un capteur de lumière)
-
-Modules
+Architecture générale
 -
-* Relayboard 8 canaux (solid state)
-* 8 photosenseurs (à définir)
+Ces diagrammes d'architecture sont pour but de poser les bases en terme de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire.
 
-Requis et livrables
+Architecture générale du système (nous focalisons sur la partie *device-controller*): <br>
+[![Architecture - general](https://user-images.githubusercontent.com/115681/94992442-597e3080-058a-11eb-8656-b27e843965b0.png)](https://user-images.githubusercontent.com/115681/94992442-597e3080-058a-11eb-8656-b27e843965b0.png)
+---
+Architecture logique pour le *device-controller*: <br>
+[![Architecture - device-controller - logical](https://user-images.githubusercontent.com/115681/94992456-70248780-058a-11eb-9ce6-29de581782ca.png)](https://user-images.githubusercontent.com/115681/94992456-70248780-058a-11eb-9ce6-29de581782ca.png)
+
+Architecture logique pour le *device-controller*: <br>
+[![Architecture - device-controller - physical](https://user-images.githubusercontent.com/115681/94992462-7b77b300-058a-11eb-88f9-0906d9832c15.png)](https://user-images.githubusercontent.com/115681/94992462-7b77b300-058a-11eb-88f9-0906d9832c15.png)
+
+
+Roadmap
 -
-Voici les contraintes et requis pour la solution:
+Le projet s'articule en 2 étapes:
 
-* Pouvoir connecter les différents modules (en chaînant les bus de données)
-* L'alimentation doit pouvoir être centrale: un port USB sur le `microcontroller-adapter` fournit le courant pour tous les modules
+* **Pré-projet** (mi-novembre à mi-décembre 2019) <br>
+  L'étudiant joue le rôle de conseiller pour la définition des points en suspens (connectique, dimensionnement, protocoles, configuration, etc.) pour la phase de pré-projet qui se déroule ainsi:
+  * Revue des spécifications avec le mandataire
+  * Discussion et élaboration de solution sur les points en suspens
+  * Mise à jour des spécification selon les solutions choisies
 
-Voici le livrable souhaité:
-* Conception et validation de la solution matérielle: PCB, connectique (modularité, fiabilité, aisance d'utilisation)
-* Choix et validation des composants (fiabilité, coût, réactivité)
-* Production des PCB et schéma: adapteurs PIC32 et ESP32, et modules acteurs/senseurs
-* Prototypage de code pour valider l'interaction avec chaque module
+* **Développement itératif** (janvier à juin 2021) <br>
+  L'étudiant développe le produit à la manière MVP (Minimal Viable Product) où chaque itération donne lieu à un produit minimal testable.
+  L'objectif des itérations est défini chemin faisant et en commun, d'une manière régulière (par exemple toutes les 2 semaines).
+  Voici une proposition pour les premières itérations:
 
-Implémentation matérielle
+  1. Production de *device-pcb-bed* et *device-pcb-pic32* pour proof-of-concept de la connectique, alimentation et USB
+  1. Communication UART test entre PIC32 et ESP32 selon le protocole spécifié (ESP32 programmé fourni par le mandataire)
+  1. Production de *device-pcb-module* et *device-actor-switch* pour proof-of-concept de la connectique et interaction de base (avec PIC32)
+  1. Communication bout-en-bout entre UART de ESP32 et *device-actor-switch* selon les specifications (ESP32 programmé fourni par le mandataire)
+
+Specifications
+=
+
+Livrables
 -
-Selon les proposition du diplômant. Voici une idée de base:
-![device-controller - brainstorm v0](https://user-images.githubusercontent.com/115681/91841670-0cd5cb80-ec53-11ea-90f1-4d37dedad0bd.png)
 
-Implémentation logicielle
+Composants du livrable:
+* **device-controller**: représente la solution dans son ensemble, interagit avec le monde extérieur via le protocole Web-sockets
+* **device-pcb-bed**: le PCB permettant de connecter le composants de la solution: ESP32, PIC32, alimentation et USB
+* **device-pcb-pic32**: le PCB breakout board permettant de monter le PIC32 sur un header male (facilite le débug et le remplacement)
+* **device-actor-***: un ensemble de modules de type actuateurs (relais, dimmers, etc.) se connectant au *device-pcb-bed*
+* **device-sensor-***: un ensemble de modules de type senseurs (circuit ouvert/fermé, luminosité, etc.) se connectant au *device-pcb-bed*
+
+
+Composant device-controller
 -
-Voici une ébauche de l'interface à implémenter (OOP):
+todo
 
-* class Module
-  * Interface : interface  // maybe a helper class for i2c, spi, etc. interface setup
-  * State : state  // state object structure depends on the type of module
-  * set(state)
-* class Sensor : Module
-* class Actor : Module
-* class Actor_Relayboard8 : Actor
 
-* class State
-  * to_json()
-  * from_json()
-* class State_Relayboard8 : State
+Composant device-pcb-bed
+-
+todo
 
-* class Controller
-  * int : scl  // controller i2c is always master, so no sck
-  * int : sda  // i2c
-  * int : sclk // spi
-  * int : mosi // spi
-  * int : miso // spi
-  * int : ss   // spi
-  * ...
-  
-* class Controller_Pic32 : Controller
-* class Controller_Esp32 : Controller
+
+Composant device-pcb-pic32
+-
+todo
+
+
+Composant device-actor-*
+-
+Se compose de:
+* PCB de design électotechnique avec header pour connection au *device-pcb-bed*
+* composant actuateur spécifique et électonique associée
+* Protocole de communication UART avec ESP32 et l'actuateur spécifique (capabilities, configuration, commande et interrogation)
+
+
+Composant device-sensor-*
+-
+Se compose de:
+* PCB de design electotechnique avec header pour connection au *device-pcb-bed*
+* composant senseur spécifique et électonique associée
+* Protocole de communication UART avec ESP32 le senseur spécifique (capabilities, configuration, commande et interrogation)
