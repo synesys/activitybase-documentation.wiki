@@ -4,8 +4,9 @@ Description de projet
 But
 -
 Création d'une solution permettant d'interagir avec un ensemble de modules actuateurs et senseurs via l'interface UART d'un PIC32. La solution se compose des éléments suivants:
-* Différents PCB pour la connection des composants: alimentation, connectique USB, ESP32, PIC32 et modules actuateurs/senseurs
-* Implémentation de la logique de communication: UART entre ESP32 et PIC32 et I2C principalement pour la communication avec les modules
+* PCBs génériques pour la connectique entre les composants: alimentation, connectique USB, ESP32, PIC32 et modules actuateurs/senseurs
+* PCB spécifique pour chaque module actuateur/senseur
+* Implémentation de la logique sur PIC32: de communication UART et I2C pour la communication avec les modules actuateurs/senseurs
 * Documentation technique de la solution: implémentation, interfaces de communication, etc.
 
 La partie de l'étudiant se limite à la partie PIC32 et modules.
