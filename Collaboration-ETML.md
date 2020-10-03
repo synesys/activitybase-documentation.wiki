@@ -223,6 +223,12 @@ Réponse:
 }
 ```
 
+#### Réponses d'erreur
+En cas d'erreur lors du traitement d'un message, la réponse contient la clé `error` contenant un message d'erreur. Par exemple:
+{
+    "error": "Module identifier mid=12345 is unknown"
+}
+
 ### Protocole spécifique aux modules modules
 
 #### sensor.switch
