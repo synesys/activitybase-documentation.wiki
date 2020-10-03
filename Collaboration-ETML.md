@@ -230,15 +230,18 @@ Réponse:
 Les valeurs peuvent être
 * `true`: circuit fermé
 * `false`: circuit ouvert
+
 Exemple:
 ```
 true
 ```
 
 ##### Configuration
+* `debounce_time`: temps de détection de débounce (millisecondes)
+
 Exemple:
 ```
 {
-todo
+    "debounce_time": 100
 }
 ```
