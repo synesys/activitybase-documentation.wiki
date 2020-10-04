@@ -75,7 +75,15 @@ Composants du livrable:
 * **device-pic32**: le logiciel implémenté dans PIC32 permettant d'interagir avec l'UART et les modules
 * **device-actor-***: un ensemble de modules de type actuateurs (relais, dimmers, etc.) se connectant au *device-pcb-bed*
 * **device-sensor-***: un ensemble de modules de type senseurs (circuit ouvert/fermé, luminosité, etc.) se connectant au *device-pcb-bed*
+* **documentation**: la documentation et les sources des composants développés
 
+Composant documentation
+-
+Se compose de:
+* Documentation générale du projet
+* Documentation synthétique pour chaque module développé (format wiki)
+* Code source implémenté dans les PIC32, self-documenté via les blocks de commentaires
+* Schémas des PCB (source et raster)
 
 Composant device-controller
 -
