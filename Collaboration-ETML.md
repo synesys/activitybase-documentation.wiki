@@ -11,7 +11,7 @@ Création d'une solution permettant d'interagir avec un ensemble de modules actu
 
 La solution se compose des éléments suivants:
 * **PCBs génériques pour la connectique entre les composants**: alimentation, connectique USB, ESP32, PIC32 et modules actuateurs/senseurs
-* **PCB spécifique pour chaque module actuateur/senseur**
+* **PCB spécifique pour chaque module actuateur/senseur**: par exemple un module de 8 relais, un module de 8 capteurs de lumière, etc.
 * **Implémentation de la logique sur PIC32**: de communication UART et I2C pour la communication avec les modules actuateurs/senseurs
 * **Documentation technique de la solution**: implémentation, interfaces de communication, etc.
 
