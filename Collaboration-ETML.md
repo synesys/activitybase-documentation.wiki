@@ -74,9 +74,9 @@ Composants du livrable:
 * [device-controller](#composant-device-controller): représente la solution dans son ensemble, interagit avec le monde extérieur via le protocole Web-sockets
 * [device-pcb-bed](#composant-device-pcb-bed): le PCB permettant de connecter le composants de la solution: ESP32, PIC32, alimentation et USB
 * [device-pcb-pic32](#composant-device-pcb-pic32): le PCB breakout board permettant de monter le PIC32 sur un header male
-* [device-pic32](#composant-device-pic32): le logiciel implémenté dans PIC32 permettant d'interagir avec l'UART et les modules
 * [device-actor-*](#composant-device-actor-): un ensemble de modules de type actuateurs (relais, dimmers, etc.) se connectant au *device-pcb-bed*
 * [device-sensor-*](#composant-device-sensor-): un ensemble de modules de type senseurs (circuit ouvert/fermé, luminosité, etc.) se connectant au *device-pcb-bed*
+* [device-pic32](#composant-device-pic32): le logiciel implémenté dans PIC32 permettant d'interagir avec l'UART et les modules
 
 Composant documentation
 -
