@@ -40,6 +40,7 @@ Le projet s'articule en 2 étapes:
   1. **Production de *device-pcb-module* et *device-actor-switch*** pour proof-of-concept de la connectique et interaction de base (avec PIC32)
   1. **Communication bout-en-bout entre UART de ESP32 et *device-actor-switch*** selon les specifications (ESP32 programmé fourni par le mandataire)
 
+**Note**: les composant nommés *device-** sont décrits dans la section des [livrables](#livrables) ci-après.
 
 Principes d'architecture
 -
