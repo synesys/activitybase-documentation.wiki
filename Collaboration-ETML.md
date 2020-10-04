@@ -54,12 +54,12 @@ Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus d
 ---
 
 **Principe d'architecture logique pour le *device-controller***: <br>
-<img src="https://user-images.githubusercontent.com/115681/95015490-81829800-064d-11eb-8548-b091675ec191.png" height="500" />
+<img src="https://user-images.githubusercontent.com/115681/95015698-a9263000-064e-11eb-9447-214f14fe5ca5.png" height="500" />
 
 ---
 
 **Principe d'architecture physique pour le *device-controller***: <br>
-<img src="https://user-images.githubusercontent.com/115681/95015489-80516b00-064d-11eb-9103-f598895d6d76.png" height="500" />
+<img src="https://user-images.githubusercontent.com/115681/95015696-a88d9980-064e-11eb-844f-726e8c06ee3b.png" height="500" />
 
 
 Specifications
