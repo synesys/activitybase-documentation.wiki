@@ -106,8 +106,8 @@ Un PCB breakout board pour PIC32 permettant de le connecter au *device-pcb-bed* 
 Composant device-actor-*
 -
 Se compose de:
-* PCB et design électotechnique avec header pour connection au *device-pcb-bed*
-* composant actuateur spécifique et électronique associée
+* Schémas et PCB avec header pour connection au *device-pcb-bed*
+* Composant actuateur spécifique et électronique associée
 * Sous-protocole de communication UART spécifique entre ESP32 et l'actuateur spécifique (clés `state` et `config`)
 
 Exemples de modules actuateurs:
@@ -117,8 +117,8 @@ Exemples de modules actuateurs:
 Composant device-sensor-*
 -
 Se compose de:
-* PCB et design electotechnique avec header pour connection au *device-pcb-bed*
-* composant senseur spécifique et électronique associée
+* Schémas et PCB avec header pour connection au *device-pcb-bed*
+* Composant senseur spécifique et électronique associée
 * Sous-protocole de communication UART spécifique entre ESP32 et le senseur spécifique (clés `state` et `config`)
 
 Exemples de modules senseurs:
