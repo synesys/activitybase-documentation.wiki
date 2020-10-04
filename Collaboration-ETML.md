@@ -124,9 +124,9 @@ Exemples de modules senseurs:
 Composant device-pic32
 -
 ### Protocole UART
-Le protocole UART définit les messages encodés en JSON (?) échangés entre le PIC32 et l'ESP32. Il est implémenté dans le PIC32 par les soins de l'étudiant. La partie ESP32 est implémentée par le mandataire.
+Le protocole UART définit les messages échangés entre le PIC32 et l'ESP32. Il est implémenté dans le PIC32 par les soins de l'étudiant. La partie ESP32 est implémentée par le mandataire.
 
-Les messages de ce protocole sont de 4 types:
+Les messages de ce protocole sont encodés en JSON (?) et sont de 4 types possibles:
 [command](#message-command),
 [event](#message-event),
 [configure](#message-configure),
@@ -134,7 +134,7 @@ Les messages de ce protocole sont de 4 types:
 et
 [capabilities](#message-capabilities).
 
-En cas d'erreur de traitement d'un message par le PIC32, la réponse a envoyer est définie dans la section [réponses en cas d'erreur](#réponses-en-cas-derreur).
+Les messages peuvent être envoyés soit par PIC32 (messages `event`) ou par ESP32 (messages `command`, `query`, `configure` et `capabilities`). Le PIC32 répond aux messages reçus de la part d'ESP32. En cas d'erreur de traitement d'un message par PIC32, la réponse a envoyer est définie dans la section [réponses en cas d'erreur](#réponses-en-cas-derreur).
 
 L'expression générique d'un message est:
 ```
