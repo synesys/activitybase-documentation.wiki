@@ -201,30 +201,6 @@ Réponse:
 }
 ```
 
-#### Configure
-Les messages de type `configure` permettent de modifier la configuration d'un ou plusieurs actuateurs ou senseurs. Par exemple, modifier les seuils de détection des senseurs pour l'envoi des messages `event`.
-
-
-Exemple de message reçu:
-```
-{
-    "message": "configure",
-    "mid": 0,
-    "id": 0,
-    "config": {
-        "sensor.brightness": {
-            "threshold": 1000
-        }
-    }
-}
-```
-Réponse:
-```
-{
-    todo: reply
-}
-```
-
 #### Capabilities
 Le message de type `capabilities` permet de renseigner sur les modules connectés (lorsque possible) et leur configuration.
 
@@ -275,7 +251,36 @@ Réponse:
 }
 ```
 
-#### Réponses d'erreur
+#### Configure
+Les messages de type `configure` permettent de modifier la configuration d'un ou plusieurs actuateurs ou senseurs. Par exemple, modifier les seuils de détection des senseurs pour l'envoi des messages `event`.
+
+Exemple de message reçu:
+```
+{
+    "message": "configure",
+    "module": "sensor.brightness",
+    "mid": 0,
+    "id": 0,
+    "config": {
+        "threshold": 1000,
+    }
+}
+```
+Réponse, contient la configuration complète de l'élément de module donné:
+```
+{
+    "message": "configure",
+    "module": "sensor.brightness",
+    "mid": 0,
+    "id": 0,
+    "config": {
+        "threshold": 1000,
+        "debounce_time": 100
+    }
+}
+```
+
+#### Réponses en cas d'erreur
 En cas d'erreur lors du traitement d'un message, la réponse contient la clé `error` contenant un message d'erreur.
 
 Par exemple:
