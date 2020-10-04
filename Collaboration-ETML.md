@@ -124,13 +124,17 @@ Exemples de modules senseurs:
 Composant device-pic32
 -
 ### Protocole UART
-Le protocole UART contient les messages encodés en JSON (?). Les messages sont de 4 types:
-[command](#command),
-[event](#event),
-[configure](#configure),
-[query](#query)
+Le protocole UART définit les messages encodés en JSON (?) échangés entre le PIC32 et l'ESP32. Il est implémenté dans le PIC32 par les soins de l'étudiant. La partie ESP32 est implémentée par le mandataire.
+
+Les messages de ce protocole sont de 4 types:
+[command](#message-command),
+[event](#message-event),
+[configure](#message-configure),
+[query](#message-query)
 et
-[capabilities](#capabilities).
+[capabilities](#message-capabilities).
+
+En cas d'erreur de traitement d'un message par le PIC32, la réponse a envoyer est définie dans la section [réponses en cas d'erreur](#réponses-en-cas-derreur).
 
 L'expression générique d'un message est:
 ```
@@ -148,7 +152,7 @@ L'expression générique d'un message est:
 * `id` contient l'identifiant d'élément d'un module (chaque module contient en général 8 élément, par exemple 8 relais pour le module `actor.switch`)
 * `state` ou `config` contient les informations définies par les [sous-protocoles spécifiques aux modules](#sous-protocole-spécifique-aux-modules-actuateurssenseurs) (inexistant dans les messages `capabilities`)
 
-#### Command
+#### Message `command`
 Les message de type `command` permettent de modifier l'état des actuateurs.
 
 Exemple de message reçu:
@@ -173,7 +177,7 @@ Réponse:
 }
 ```
 
-#### Event
+#### Message `event`
 Les messages de type `event` sont envoyés lorsqu'un changement d'état est détecté sur un senseur.
 Exemple de message reçu:
 ```
@@ -186,7 +190,7 @@ Exemple de message reçu:
 }
 ```
 
-#### Query
+#### Message `query`
 Les messages de type `query` permettent d'interroger l'état d'un senseur.
 
 Exemple de message reçu:
@@ -209,7 +213,7 @@ Réponse:
 }
 ```
 
-#### Capabilities
+#### Message `capabilities`
 Le message de type `capabilities` permet de renseigner sur les modules connectés (lorsque possible) et leur configuration.
 
 Exemple de message reçu:
@@ -259,7 +263,7 @@ Réponse:
 }
 ```
 
-#### Configure
+#### Message `configure`
 Les messages de type `configure` permettent de modifier la configuration d'un ou plusieurs actuateurs ou senseurs. Par exemple, modifier les seuils de détection des senseurs pour l'envoi des messages `event`.
 
 Exemple de message reçu:
