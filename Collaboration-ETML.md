@@ -3,7 +3,7 @@ Description de projet
 
 Contexte
 -
-L'établissement [Crazy School](http://www.crazyschool.fr) en partenariat avec [Synesys](http://www.synesys.ch) souhaite modulariser la partie électionique de sa solution interactive IoT, utilisée dans ses multiples escape-rooms ludo-éducatifs.
+L'établissement [Crazy School](http://www.crazyschool.fr) en partenariat avec [Synesys](http://www.synesys.ch) souhaite modulariser la partie électronique de sa solution interactive IoT, utilisée dans ses multiples escape-rooms ludo-éducatifs.
 
 But
 -
