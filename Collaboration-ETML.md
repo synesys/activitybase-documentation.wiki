@@ -111,8 +111,8 @@ Se compose de:
 * Sous-protocole de communication UART spécifique entre ESP32 et l'actuateur spécifique (clés `state` et `config`)
 
 Exemples de modules actuateurs:
-* actor.switch
-* actor.dimmer
+* [actor.switch](#actorswitch)
+* [actor.dimmer](#actordimmer)
 
 Composant device-sensor-*
 -
@@ -122,8 +122,8 @@ Se compose de:
 * Sous-protocole de communication UART spécifique entre ESP32 et le senseur spécifique (clés `state` et `config`)
 
 Exemples de modules senseurs:
-* sensor.switch
-* sensor.brightness
+* [sensor.switch](#sensorswitch)
+* [sensor.brightness](#sensorbrightness)
 
 Composant device-pic32
 -
