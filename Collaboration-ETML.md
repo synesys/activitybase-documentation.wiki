@@ -117,6 +117,8 @@ Composant device-pic32
 ### Protocole UART
 Le protocole UART contient les messages encodés en JSON (?). Les messages sont de 4 types: command, event, configure, query et capabilities.
 
+Les clés `state` et `config` des messages sont définies par les [sous-protocoles spécifiques aux modules](#sous-protocole-spécifique-aux-modules-actuateurssenseurs).
+
 #### Command
 Les message `command` permettent de modifier l'état des actuateurs.
 
@@ -259,7 +261,7 @@ Par exemple:
 ```
 
 ### Sous-protocole spécifique aux modules actuateurs/senseurs
-Les sous-protocoles sont spécifiques à chaque module. Ils définissent le contenu des clés `state` et `config` définies dans le protocole de messages UART (ci-dessus).
+Les sous-protocoles sont spécifiques à chaque module. Ils définissent le contenu des clés `state` et `config` définies dans le [protocole de messages UART](#protocole-uart).
 
 #### sensor.switch
 ##### State
