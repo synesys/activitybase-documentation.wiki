@@ -84,10 +84,11 @@ Composants du livrable:
 Composant documentation
 -
 Se compose de:
-* Documentation générale du projet
-* Documentation synthétique pour chaque module développé (format wiki)
-* Code source implémenté dans les PIC32, self-documenté via les blocks de commentaires
-* Schémas des PCB (source et raster)
+* **Documentation générale** du projet
+* **Documentation synthétique** pour chaque module développé (format wiki)
+* **Code source** implémenté dans les PIC32, self-documenté via les blocks de commentaires (github)
+* **Schémas des circuits** logiques et physiques (source et raster sur github)
+* **inventaire des composants** (bill of material)
 
 Composant device-controller
 -
