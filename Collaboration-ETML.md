@@ -259,9 +259,10 @@ Par exemple:
 ```
 
 ### Sous-protocole spécifique aux modules actuateurs/senseurs
+Les sous-protocoles sont spécifiques à chaque module. Ils définissent le contenu des clés `state` et `config` définies dans le protocole de messages UART (ci-dessus).
 
 #### sensor.switch
-##### Etat
+##### State
 Les valeurs peuvent être
 * `true`: circuit fermé
 * `false`: circuit ouvert
@@ -271,7 +272,7 @@ Exemple:
 true
 ```
 
-##### Configuration
+##### Config
 * `debounce_time`: temps de détection de débounce (millisecondes)
 
 Exemple:
@@ -280,6 +281,9 @@ Exemple:
     "debounce_time": 100
 }
 ```
+
+##### Event
+Un message `event` est envoyé lorsqu'un flanc est détecté et maintenu pendant `debounce_time`. La clé `state` contient la valeur `true` pour un flanc montant et `false` pour un flanc descendant.
 
 #### sensor.brightness
 todo
