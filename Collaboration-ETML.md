@@ -96,7 +96,7 @@ Composant device-actor-*
 Se compose de:
 * PCB de design électotechnique avec header pour connection au *device-pcb-bed*
 * composant actuateur spécifique et électonique associée
-* Sous-protocole de communication UART spécifique entre ESP32 et l'actuateur spécifique (`state` et `configuration`)
+* Sous-protocole de communication UART spécifique entre ESP32 et l'actuateur spécifique (clés `state` et `config`)
 
 Exemples de modules actuateurs:
 * actor.switch
@@ -107,7 +107,7 @@ Composant device-sensor-*
 Se compose de:
 * PCB de design electotechnique avec header pour connection au *device-pcb-bed*
 * composant senseur spécifique et électonique associée
-* Sous-protocole de communication UART spécifique entre ESP32 et le senseur spécifique (`state` et `configuration`)
+* Sous-protocole de communication UART spécifique entre ESP32 et le senseur spécifique (clés `state` et `config`)
 
 Exemples de modules senseurs:
 * sensor.switch
