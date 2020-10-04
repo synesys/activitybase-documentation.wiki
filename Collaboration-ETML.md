@@ -228,10 +228,12 @@ Réponse:
         },
         "sensor.switch": {
             0: {
-                "debounce_time": 100
-            },
-            1: {
-                "debounce_time": 100
+                0: {
+                    "debounce_time": 100
+                },
+                1: {
+                    "debounce_time": 100
+                }
             }
         },
         "actor.switch": {
