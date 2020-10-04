@@ -7,7 +7,7 @@ L'établissement [Crazy School](http://www.crazyschool.fr) en partenariat avec [
 
 But
 -
-Création d'une solution permettant d'interagir avec un ensemble de modules actuateurs et senseurs via l'interface UART d'un PIC32.
+Création d'une solution permettant d'interagir avec un ensemble de modules actuateurs et senseurs via l'interface UART d'un PIC32 (voir les [spécifications](#spécifications) détaillées).
 
 La solution se compose des éléments suivants:
 * **PCBs génériques pour la connectique entre les composants**: alimentation, connectique USB, ESP32, PIC32 et modules actuateurs/senseurs
