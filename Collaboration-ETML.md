@@ -115,12 +115,32 @@ Exemples de modules senseurs:
 Composant device-pic32
 -
 ### Protocole UART
-Le protocole UART contient les messages encodés en JSON (?). Les messages sont de 4 types: command, event, configure, query et capabilities.
+Le protocole UART contient les messages encodés en JSON (?). Les messages sont de 4 types:
+[command](#command),
+[event](#event),
+[configure](#configure),
+[query](#query)
+et
+[capabilities](#capabilities).
 
-Les clés `state` et `config` des messages sont définies par les [sous-protocoles spécifiques aux modules](#sous-protocole-spécifique-aux-modules-actuateurssenseurs).
+L'expression générique d'un message est:
+```
+{
+    "message": <type de message (string)>,
+    "module": <type de module (string)>,
+    "mid": <identifiant de module (entier non-signé)>,
+    "id": <identifiant d'élément du module (entier non-signé)>,
+    "state|config": <contenu défini par les sous-protocoles (format variable)>
+}
+```
+* `message` contient le type de message
+* `module` contient le module visé (inexistant dans les messages `configure`)
+* `mid` contient identifiant de module (plusieurs modules peuvent être connectés à un PIC32)
+* `id` contient l'identifiant d'élément d'un module (chaque module contient en général 8 élément, par exemple 8 relais pour le module `actor.switch`)
+* `state` ou `config` contient les informations définies par les [sous-protocoles spécifiques aux modules](#sous-protocole-spécifique-aux-modules-actuateurssenseurs) (inexistant dans les messages `capabilities`)
 
 #### Command
-Les message `command` permettent de modifier l'état des actuateurs.
+Les message de type `command` permettent de modifier l'état des actuateurs.
 
 Exemple de message reçu:
 ```
@@ -130,7 +150,6 @@ Exemple de message reçu:
     "mid": 0,
     "id": 0,
     "state": true
-
 }
 ```
 Réponse:
@@ -146,7 +165,7 @@ Réponse:
 ```
 
 #### Event
-Les messages `event` sont envoyés lorsqu'un changement d'état est détecté sur un senseur.
+Les messages de type `event` sont envoyés lorsqu'un changement d'état est détecté sur un senseur.
 Exemple de message reçu:
 ```
 {
@@ -159,7 +178,7 @@ Exemple de message reçu:
 ```
 
 #### Query
-Les messages `query` permettent d'interroger l'état d'un senseur.
+Les messages de type `query` permettent d'interroger l'état d'un senseur.
 
 Exemple de message reçu:
 ```
@@ -181,13 +200,16 @@ Réponse:
 }
 ```
 
-#### Configure (draft)
-Les messages `configure` permettent de modifier la configuration d'un ou plusieurs actuateurs ou senseurs. Par exemple, modifier les seuils de détection des senseurs pour l'envoi des messages `event`.
+#### Configure
+Les messages de type `configure` permettent de modifier la configuration d'un ou plusieurs actuateurs ou senseurs. Par exemple, modifier les seuils de détection des senseurs pour l'envoi des messages `event`.
+
 
 Exemple de message reçu:
 ```
 {
     "message": "configure",
+    "mid": 0,
+    "id": 0,
     "config": {
         "sensor.brightness": {
             "threshold": 1000
@@ -203,7 +225,7 @@ Réponse:
 ```
 
 #### Capabilities
-Le message `capabilities` permet de renseigner sur les modules connectés (lorsque possible) et leur configuration.
+Le message de type `capabilities` permet de renseigner sur les modules connectés (lorsque possible) et leur configuration.
 
 Exemple de message reçu:
 ```
