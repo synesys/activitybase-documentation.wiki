@@ -73,7 +73,7 @@ Composants du livrable:
 * [documentation](#composant-documentation): la documentation et les sources des composants développés
 * [device-controller](#composant-device-controller): représente la solution dans son ensemble, interagit avec le monde extérieur via le protocole Web-sockets
 * [device-pcb-bed](#composant-device-pcb-bed): le PCB permettant de connecter le composants de la solution: ESP32, PIC32, alimentation et USB
-* [device-pcb-pic32](#composant-device-pcb-pic32): le PCB breakout board permettant de monter le PIC32 sur un header male (facilite le débug et le remplacement)
+* [device-pcb-pic32](#composant-device-pcb-pic32): le PCB breakout board permettant de monter le PIC32 sur un header male
 * [device-pic32](#composant-device-pic32): le logiciel implémenté dans PIC32 permettant d'interagir avec l'UART et les modules
 * [device-actor-*](#composant-device-actor-): un ensemble de modules de type actuateurs (relais, dimmers, etc.) se connectant au *device-pcb-bed*
 * [device-sensor-*](#composant-device-sensor-): un ensemble de modules de type senseurs (circuit ouvert/fermé, luminosité, etc.) se connectant au *device-pcb-bed*
@@ -93,18 +93,17 @@ todo
 
 Composant device-pcb-bed
 -
-todo
-
+Un PCB qui accueille tous les autres composants et présente l'interface pour l'alimentation, et les connections USB vers ESP32 et PIC32 pour la maintenance.
 
 Composant device-pcb-pic32
 -
-todo
+Un PCB breakout board pour PIC32 permettant de le connecter au *device-pcb-bed* via un header. Ceci facilite le debug et le remplacement du PIC32.
 
 Composant device-actor-*
 -
 Se compose de:
-* PCB de design électotechnique avec header pour connection au *device-pcb-bed*
-* composant actuateur spécifique et électonique associée
+* PCB et design électotechnique avec header pour connection au *device-pcb-bed*
+* composant actuateur spécifique et électronique associée
 * Sous-protocole de communication UART spécifique entre ESP32 et l'actuateur spécifique (clés `state` et `config`)
 
 Exemples de modules actuateurs:
@@ -114,8 +113,8 @@ Exemples de modules actuateurs:
 Composant device-sensor-*
 -
 Se compose de:
-* PCB de design electotechnique avec header pour connection au *device-pcb-bed*
-* composant senseur spécifique et électonique associée
+* PCB et design electotechnique avec header pour connection au *device-pcb-bed*
+* composant senseur spécifique et électronique associée
 * Sous-protocole de communication UART spécifique entre ESP32 et le senseur spécifique (clés `state` et `config`)
 
 Exemples de modules senseurs:
