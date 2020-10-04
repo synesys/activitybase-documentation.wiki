@@ -35,11 +35,12 @@ Le projet s'articule en 2 étapes:
   L'objectif des itérations est défini chemin faisant et en commun, d'une manière régulière (par exemple toutes les 2 semaines).
   Voici une proposition pour les principales itérations:
 
-  1. **Production de *device-pcb-bed* et *device-pcb-pic32*** pour proof-of-concept de la connectique, alimentation et USB
+  1. **Production du composant *device-pcb-bed* et *device-pcb-pic32*** pour proof-of-concept de la connectique, alimentation et USB
   1. **Communication UART test entre PIC32 et ESP32** selon le protocole spécifié (ESP32 programmé fourni par le mandataire)
-  1. **Production de *device-pcb-module* et *device-actor-switch*** pour proof-of-concept de la connectique et interaction de base (avec PIC32)
+  1. **Production de du composant *device-actor-switch*** pour proof-of-concept de la connectique et interaction de base (avec PIC32)
   1. **Communication bout-en-bout entre UART de ESP32 et *device-actor-switch*** selon les specifications (ESP32 programmé fourni par le mandataire)
   1. **Ajustement de l'adressage des modules** par les clés `id` et `mid` contenues dans les messages échangés
+  1. **Production du composant *device-sensor-switch*** avec implémentation des messages `event` et `query`
   1. **Ajout de la partie configuration** des modules par implémentation de la logique pour les messages `configure` et `capabilities`
 
 Principes d'architecture
