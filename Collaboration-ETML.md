@@ -40,13 +40,14 @@ Le projet s'articule en 2 étapes:
   1. **Production de *device-pcb-module* et *device-actor-switch*** pour proof-of-concept de la connectique et interaction de base (avec PIC32)
   1. **Communication bout-en-bout entre UART de ESP32 et *device-actor-switch*** selon les specifications (ESP32 programmé fourni par le mandataire)
 
-  **Note**: les composant nommés *device-** sont décrits dans la section des [livrables](#livrables) ci-après.
-
 Principes d'architecture
 -
-Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire. **Nous focalisons sur la partie PIC32, ses modules actuateurs/senseurs et la communication UART** avec ESP32.
+Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire.
 
-**Note:** pour agrandir un diagramme: click de droite et "ouvrir dans un nouvel onglet".
+Notes:
+* Les composant nommés *device-** sont décrits en détail dans la section des [spécifications](#spécifications)
+* Nous focalisons sur la partie PIC32, ses modules actuateurs/senseurs et la communication UART (avec ESP32)
+* Pour agrandir un diagramme: click de droite et "ouvrir dans un nouvel onglet"
 
 **Principe d'architecture générale du système**: <br>
 <img src="https://user-images.githubusercontent.com/115681/95015492-81829800-064d-11eb-8eb0-1098e48dab53.png" height="500" />
@@ -62,7 +63,7 @@ Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus d
 <img src="https://user-images.githubusercontent.com/115681/95015696-a88d9980-064e-11eb-844f-726e8c06ee3b.png" height="500" />
 
 
-Specifications
+Spécifications
 =
 
 Livrables
