@@ -290,8 +290,8 @@ Les sous-protocoles sont spécifiques à chaque module. Ils définissent le cont
 #### sensor.switch
 ##### State
 Les valeurs d'état peuvent être:
-* `true`: circuit fermé
-* `false`: circuit ouvert
+* `true` (boolean): circuit fermé
+* `false` (boolean): circuit ouvert
 
 Exemple:
 ```
