@@ -45,8 +45,8 @@ Principes d'architecture
 Ces diagrammes d'architecture ont pour but de poser les bases en termes de bus de données et d'interactions intercomposants. L'étudiant est invité à compléter les spécifications durant la phase de pré-projet, avec le soutien régulier du mandataire.
 
 Notes:
-* Les composant nommés *device-** sont décrits en détail dans la section des [spécifications](#spécifications)
 * Nous focalisons sur la partie PIC32, ses modules actuateurs/senseurs et la communication UART (avec ESP32)
+* Les composants nommés *device-** sont décrits en détail dans la section des [spécifications](#spécifications)
 * Pour agrandir un diagramme: click de droite et "ouvrir dans un nouvel onglet"
 
 **Principe d'architecture générale du système**: <br>
@@ -70,13 +70,13 @@ Livrables
 -
 
 Composants du livrable:
-* **device-controller**: représente la solution dans son ensemble, interagit avec le monde extérieur via le protocole Web-sockets
-* **device-pcb-bed**: le PCB permettant de connecter le composants de la solution: ESP32, PIC32, alimentation et USB
-* **device-pcb-pic32**: le PCB breakout board permettant de monter le PIC32 sur un header male (facilite le débug et le remplacement)
-* **device-pic32**: le logiciel implémenté dans PIC32 permettant d'interagir avec l'UART et les modules
-* **device-actor-***: un ensemble de modules de type actuateurs (relais, dimmers, etc.) se connectant au *device-pcb-bed*
-* **device-sensor-***: un ensemble de modules de type senseurs (circuit ouvert/fermé, luminosité, etc.) se connectant au *device-pcb-bed*
-* **documentation**: la documentation et les sources des composants développés
+* [documentation](#composant-documentation): la documentation et les sources des composants développés
+* [device-controller](#composant-device-controller): représente la solution dans son ensemble, interagit avec le monde extérieur via le protocole Web-sockets
+* [device-pcb-bed](#composant-device-pcb-bed): le PCB permettant de connecter le composants de la solution: ESP32, PIC32, alimentation et USB
+* [device-pcb-pic32](#composant-device-pcb-pic32): le PCB breakout board permettant de monter le PIC32 sur un header male (facilite le débug et le remplacement)
+* [device-pic32](#composant-device-pic32): le logiciel implémenté dans PIC32 permettant d'interagir avec l'UART et les modules
+* [device-actor-*](#composant-device-actor-): un ensemble de modules de type actuateurs (relais, dimmers, etc.) se connectant au *device-pcb-bed*
+* [device-sensor-*](#composant-device-sensor-): un ensemble de modules de type senseurs (circuit ouvert/fermé, luminosité, etc.) se connectant au *device-pcb-bed*
 
 Composant documentation
 -
