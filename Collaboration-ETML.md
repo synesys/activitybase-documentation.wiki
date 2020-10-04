@@ -126,6 +126,8 @@ Exemples de modules senseurs:
 
 Composant device-pic32
 -
+Ce composant représente le logiciel exécuté par PIC32. Il implémente le [protocol UART] permettant de communiquer avec ESP32 qui prend en charge la communication avec le monde extérieur (protocole Web-sockets sur WIFI).
+
 ### Protocole UART
 Le protocole UART définit les messages échangés entre le PIC32 et l'ESP32. Il est implémenté dans le PIC32 par les soins de l'étudiant. La partie ESP32 est implémentée par le mandataire.
 
