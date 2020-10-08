@@ -85,10 +85,46 @@ Composant documentation
 -
 Se compose de:
 * **Documentation générale** du projet
-* **Documentation synthétique** pour chaque module développé (format wiki)
-* **Code source** implémenté dans les PIC32, self-documenté via les blocks de commentaires (github)
-* **Schémas des circuits** logiques et physiques (source et raster sur github)
-* **inventaire des composants** (bill of material)
+* **Documentation synthétique** pour chaque module développé
+* **Code source** implémenté dans les PIC32, self-documenté via les blocks de commentaires
+* **Schémas des circuits** logiques et physiques (source et raster)
+* **inventaire des composants**: bill of material
+
+Ces éléments de documentation seront stockés dans un repository github, avec la structure de répertoires suivante ?
+* device-controller/
+  * documentation.md
+  * device-pcb-bed/
+    * documentation.md
+    * raster.?
+    * schema.?
+  * device-pcb-pic32/
+    * documentation.md
+    * raster.?
+    * schema.?
+  * device-actor-*/
+    * documentation.md
+    * device-actor-switch
+      * documentation.md
+      * raster.?
+      * schema.?
+    * device-actor-dimmer
+      * ...
+    * ...
+  * device-sensor-*/
+    * documentation.md
+    * device-sensor-switch
+      * documentation.md
+      * raster.?
+      * schema.?
+    * device-brightness-dimmer
+      * ...
+    * ...
+  * device-pic32/
+    * documentation.md
+    * code source pour PIC32
+
+**Note**: les fichier `documentation.md` peuvent être synthétiques et minimalistes.
+
 
 Composant device-controller
 -
@@ -106,8 +142,9 @@ Un PCB breakout board pour PIC32 permettant de le connecter au *device-pcb-bed* 
 Composant device-actor-*
 -
 Se compose de:
-* Schémas et PCB avec header pour connection au *device-pcb-bed*
 * Composant actuateur spécifique et électronique associée
+* Schémas et PCB avec header pour connection au *device-pcb-bed*
+* 
 * Sous-protocole de communication UART spécifique entre ESP32 et l'actuateur spécifique (clés `state` et `config`)
 
 Exemples de modules actuateurs:
@@ -127,7 +164,7 @@ Exemples de modules senseurs:
 
 Composant device-pic32
 -
-Ce composant représente le logiciel exécuté par PIC32. Il implémente le [protocol UART](#protocole-uart) qui permet de communiquer avec ESP32 (qui prend en charge la communication avec le monde extérieur via protocole Web-sockets sur WIFI).
+Ce composant représente le logiciel exécuté par PIC32, qui commande les *device-actor-** (actuateurs) et *device-sensor-** (senseurs). Il implémente le [protocol UART](#protocole-uart) qui communique avec ESP32 (qui prend en charge la communication avec le monde extérieur via protocole Web-sockets sur WIFI).
 
 ### Protocole UART
 Le protocole UART définit les messages échangés entre le PIC32 et l'ESP32. Il est implémenté dans le PIC32 par les soins de l'étudiant. La partie ESP32 est implémentée par le mandataire.
