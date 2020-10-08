@@ -123,7 +123,7 @@ Ces éléments de documentation seront stockés dans un repository github, avec 
     * documentation.md
     * code source pour PIC32
 
-**Note**: les fichier `documentation.md` peuvent être synthétiques et minimalistes.
+**Note**: les fichiers `documentation.md` peuvent être synthétiques et minimalistes.
 
 
 Composant device-controller
