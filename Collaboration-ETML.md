@@ -128,7 +128,7 @@ Ces éléments de documentation seront stockés dans un repository github, avec 
 
 Composant device-controller
 -
-todo
+Composant abstrait représentant la solution dans son ensemble. Le terme `device-controller` est utilisé pour intégrer le composant dans solutions business et permet de s'y référer de manière abstraite (boite noire avec une spécification d'entrées/sorties) et de s'affranchir du détail.
 
 
 Composant device-pcb-bed
