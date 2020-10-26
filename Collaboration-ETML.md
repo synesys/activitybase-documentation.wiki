@@ -135,6 +135,15 @@ Composant device-pcb-bed
 -
 Un PCB qui accueille tous les autres composants et présente l'interface pour l'alimentation, et les connections USB vers ESP32 et PIC32 pour la maintenance.
 
+Facteur de forme:
+- Indéfini (par principe: le plus compacte possible)
+
+Connecteurs externes:
+- USB pour l'alimentation générale (5VDC, ampérage arbitraire)
+- USB pour la programmation du PIC32
+- USB pour la programmation de ESP32
+- Connecteurs pour les modules
+
 Composant device-pcb-pic32
 -
 Un PCB breakout board pour PIC32 permettant de le connecter au *device-pcb-bed* via un header. Ceci facilite le debug et le remplacement du PIC32.
@@ -148,8 +157,19 @@ Se compose de:
 * Sous-protocole de communication UART spécifique entre ESP32 et l'actuateur spécifique (clés `state` et `config`)
 
 Exemples de modules actuateurs:
-* device-actor-switch (sous-protocole [actor.switch](#actorswitch))
-* device-actor-dimmer (sous-protocole [actor.dimmer](#actordimmer))
+* [device-actor-switch](#device-actor-switch)
+* [device-actor-dimmer](#device-actor-dimmer))
+
+### device-actor-switch
+Specifications:
+* Fonction: activer et désactiver un ensemble de 8 relais, chaque relais peut être commandé individuellement
+* Commutation: 220VAC 10A / 30VDC 10A (par exemple [SRD-03VDC-SL-C](https://datasheetspdf.com/datasheet/SRD-03VDC-SL-C.html))
+* Protocole UART: [actor.switch](#actorswitch))
+
+### device-actor-dimmer
+* Fonction: activer ou non un relais
+* Commutation: 220VAC 10A avec fréquence de découpage PWM variable  #FIXME
+* Protocole UART: [actor.dimmer](#actordimmer))
 
 Composant device-sensor-*
 -
@@ -159,8 +179,18 @@ Se compose de:
 * Sous-protocole de communication UART spécifique entre ESP32 et le senseur spécifique (clés `state` et `config`)
 
 Exemples de modules senseurs:
-* device-sensor-switch (sous-protocole [sensor.switch](#sensorswitch))
-* device-sensor-brightness (sous-protocole [sensor.brightness](#sensorbrightness))
+* [device-sensor-switch](#device-sensor-switch)
+* [device-sensor-brightness](#device-sensor-brightness)
+
+### device-sensor-switch
+* Fonction: détecter les flancs d'une signal continu allant de 0 à 3.3v (le signal étant commandé par un interrupteur poussoir ou à bascule) 
+* Signal: possibilité d'avoir des GND distincts (c'est à dire une alimentation séparée et distante pour appliquer le signal à la borne)  #FIXME
+* Protocole UART: [sensor.switch](#sensorswitch)
+
+### device-sensor-brightness
+* Fonction: détecter la luminosité appliquée sur un capteur, valeur d'étalonnage configurable par le [protocol UART](#protocole-uart)  #FIXME
+* Composants: le capteur de luminosité est à choisir #FIXME 
+* Protocole: [sensor.brightness](#sensorbrightness)
 
 Composant device-pic32
 -
