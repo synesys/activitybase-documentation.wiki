@@ -164,6 +164,7 @@ Exemples de modules actuateurs:
 Specifications:
 * Fonction: activer et désactiver un ensemble de 8 relais, chaque relais peut être commandé individuellement
 * Commutation: 220VAC 10A / 30VDC 10A (par exemple [SRD-03VDC-SL-C](https://datasheetspdf.com/datasheet/SRD-03VDC-SL-C.html))
+* Connectique: idéalement, 1 cosses à visser avec 3 connecteur pour chaque relais 
 * Protocole UART: [actor.switch](#actorswitch))
 
 ### device-actor-dimmer
