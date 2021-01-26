@@ -200,7 +200,7 @@ Ce composant représente le logiciel exécuté par PIC32, qui commande les *devi
 ### Protocole UART
 Le protocole UART définit les messages échangés entre le PIC32 et l'ESP32. Il est implémenté dans le PIC32 par les soins de l'étudiant. La partie ESP32 est implémentée par le mandataire.
 
-Les messages de ce protocole sont encodés en JSON (?) et sont de 4 types possibles:
+Les messages de ce protocole sont encodés en ASCII et sont de 4 types possibles:
 [command](#message-command),
 [event](#message-event),
 [configure](#message-configure),
@@ -212,56 +212,31 @@ Les messages peuvent être envoyés soit par PIC32 (messages `event`) ou par ESP
 
 L'expression générique d'un message est:
 ```
-{
-    "message": <type de message (string)>,
-    "module": <type de module (string)>,
-    "mid": <identifiant de module (entier non-signé)>,
-    "id": <identifiant d'élément du module (entier non-signé)>,
-    "state|config": <contenu défini par les sous-protocoles (format variable)>
-}
+<type de message> <module> <mid> <id> <contenu>
 ```
-* `message` contient le type de message
-* `module` contient le module visé (inexistant dans les messages `configure`)
+* `type` contient le type de message
+* `module` contient le module visé (peut-être pas nécessaire selon l'implémentation logicielle choisie)
 * `mid` contient identifiant de module (plusieurs modules peuvent être connectés à un PIC32)
 * `id` contient l'identifiant d'élément d'un module (chaque module contient en général 8 élément, par exemple 8 relais pour le module `actor.switch`)
-* `state` ou `config` contient les informations définies par les [sous-protocoles spécifiques aux modules](#sous-protocole-spécifique-aux-modules-actuateurssenseurs) (inexistant dans les messages `capabilities`)
+* `contenu` contient les informations définies par les [sous-protocoles spécifiques aux modules](#sous-protocole-spécifique-aux-modules-actuateurssenseurs) (inexistant dans les messages `capabilities`)
 
 #### Message `command`
 Les message de type `command` permettent de modifier l'état des actuateurs.
 
 Exemple de message reçu:
 ```
-{
-    "message": "command",
-    "module": "actor.switch",
-    "mid": 0,
-    "id": 0,
-    "state": true
-}
+command actor.switch 0 0 1
 ```
 Réponse:
 ```
-{
-    "message": "state",
-    "module": "actor.switch",
-    "mid": 0,
-    "id": 0,
-    "state": true
-
-}
+state actor.switch 0 0 1
 ```
 
 #### Message `event`
 Les messages de type `event` sont envoyés lorsqu'un changement d'état est détecté sur un senseur.
 Exemple de message reçu:
 ```
-{
-    "message": "event",
-    "module": "sensor.switch",
-    "mid": 0,
-    "id": 0,
-    "state": true
-}
+event sensor.switch 0 0 1
 ```
 
 #### Message `query`
@@ -269,29 +244,20 @@ Les messages de type `query` permettent d'interroger l'état d'un senseur.
 
 Exemple de message reçu:
 ```
-{
-    "message": "query",
-    "module": "sensor.switch",
-    "mid": 0,
-    "id": 0
-}
+query sensor.switch 0 0
 ```
 Réponse:
 ```
-{
-    "message": "state",
-    "module": "sensor.switch",
-    "mid": 0,
-    "id": 0,
-    "state": true
-}
+state sensor.switch 0 0 1
 ```
 
 #### Message `capabilities`
 Le message de type `capabilities` permet de renseigner sur les modules connectés (lorsque possible) et leur configuration.
+**TODO: transformer les exemple en ASCII.**
 
 Exemple de message reçu:
 ```
+capabilities
 {
     "message": "capabilities"
 }
@@ -342,28 +308,11 @@ Les messages de type `configure` permettent de modifier la configuration d'un ou
 
 Exemple de message reçu:
 ```
-{
-    "message": "configure",
-    "module": "sensor.brightness",
-    "mid": 0,
-    "id": 0,
-    "config": {
-        "threshold": 1000,
-    }
-}
+configure sensor.brightness 0 0 threshold 1000
 ```
 Réponse, contient la configuration complète de l'élément de module donné:
 ```
-{
-    "message": "configure",
-    "module": "sensor.brightness",
-    "mid": 0,
-    "id": 0,
-    "config": {
-        "threshold": 1000,
-        "debounce_time": 100
-    }
-}
+configure sensor.brightness 0 0 threshold 1000 debounce_time 100
 ```
 
 #### Réponses en cas d'erreur
@@ -371,23 +320,21 @@ En cas d'erreur lors du traitement d'un message, la réponse contient la clé `e
 
 Par exemple:
 ```
-{
-    "error": "Module identifier mid=12345 is unknown"
-}
+error Module identifier mid=12345 is unknown
 ```
 
 ### Sous-protocole spécifique aux modules actuateurs/senseurs
-Les sous-protocoles sont spécifiques à chaque module. Ils définissent le contenu des clés `state` et `config` définies dans les messages du [protocole de messages UART](#protocole-uart).
+Les sous-protocoles sont spécifiques à chaque module. Ils définissent le contenu des messages du [protocole de messages UART](#protocole-uart).
 
 #### sensor.switch
 ##### State
 Les valeurs d'état peuvent être:
-* `true` (boolean): circuit fermé
-* `false` (boolean): circuit ouvert
+* `0`: circuit fermé
+* `1`: circuit ouvert
 
 Exemple:
 ```
-true
+1
 ```
 
 ##### Config
@@ -395,13 +342,11 @@ true
 
 Exemple:
 ```
-{
-    "debounce_time": 100
-}
+debounce_time 100
 ```
 
 ##### Event
-Un message `event` est envoyé lorsqu'un flanc est détecté et maintenu pendant `debounce_time`. La clé `state` du message contient la valeur `true` pour un flanc montant et `false` pour un flanc descendant.
+Un message `event` est envoyé lorsqu'un flanc est détecté et maintenu pendant `debounce_time`. La valeur du message contient la valeur `1` pour un flanc montant et `0` pour un flanc descendant.
 
 #### sensor.brightness
 todo
