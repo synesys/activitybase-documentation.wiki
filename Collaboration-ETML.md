@@ -223,7 +223,7 @@ L'expression générique d'un message est:
 #### Message `command`
 Les message de type `command` permettent de modifier l'état des actuateurs.
 
-Exemple de message reçu:
+Exemple de message reçu par PIC32:
 ```
 command actor.switch 0 0 1
 ```
@@ -234,7 +234,7 @@ state actor.switch 0 0 1
 
 #### Message `event`
 Les messages de type `event` sont envoyés lorsqu'un changement d'état est détecté sur un senseur.
-Exemple de message reçu:
+Exemple de message envoyé par PIC32:
 ```
 event sensor.switch 0 0 1
 ```
@@ -242,7 +242,7 @@ event sensor.switch 0 0 1
 #### Message `query`
 Les messages de type `query` permettent d'interroger l'état d'un senseur.
 
-Exemple de message reçu:
+Exemple de message reçu par PIC32:
 ```
 query sensor.switch 0 0
 ```
@@ -255,7 +255,7 @@ state sensor.switch 0 0 1
 Le message de type `capabilities` permet de renseigner sur les modules connectés (lorsque possible) et leur configuration.
 **TODO: transformer les exemple en ASCII.**
 
-Exemple de message reçu:
+Exemple de message reçu par PIC32:
 ```
 capabilities
 {
@@ -306,7 +306,7 @@ Réponse:
 #### Message `configure`
 Les messages de type `configure` permettent de modifier la configuration d'un ou plusieurs actuateurs ou senseurs. Par exemple, modifier les seuils de détection des senseurs pour l'envoi des messages `event`.
 
-Exemple de message reçu:
+Exemple de message reçu par PIC32:
 ```
 configure sensor.brightness 0 0 threshold 1000
 ```
