@@ -212,8 +212,9 @@ Les messages peuvent être envoyés soit par PIC32 (messages `event`) ou par ESP
 
 L'expression générique d'un message est:
 ```
-<type de message> <module> <mid> <id> <contenu>
+|<type de message> <module> <mid> <id> <contenu>
 ```
+Le message commence par le caractère `0x7c` (en binaire `0b01111100` et en ascii `|`).
 * `type` contient le type de message
 * `module` contient le module visé (peut-être pas nécessaire selon l'implémentation logicielle choisie)
 * `mid` contient identifiant de module (plusieurs modules peuvent être connectés à un PIC32)
